@@ -1,0 +1,25 @@
+Ticket number: NMG-0047
+Affected user: Jane Cooper (jcooper@NMG.com)
+Issue reported: Unable to access HR shared resources. Desktop policies and mapped drives differ from teammates.
+
+Investigation findings (before changes):
+1. Jane's account was in the Operations OU. She should be in the HR OU because she is a Payroll Specialist.
+2. Jane was a member of Operations-Users. She should be a member of HR-Users.
+3. Jane's Title and Department still showed her old Operations role.
+
+Root cause: Two separate setup errors. Being in the wrong OU meant she was getting
+Operations Group Policy instead of HR's, which is why her desktop policies and mapped
+drives were different from her teammates. Being in the wrong security group meant she
+was denied HR resources and still had access to Operations resources she shouldn't have.
+
+Fix applied:
+- Moved Jane's account from the Operations OU to the HR OU
+- Removed her from Operations-Users and added her to HR-Users
+- Updated her Title to Payroll Specialist and her Department to HR
+
+Verification: Confirmed Jane appears in the HR OU with her HR teammates, her Member Of
+tab shows only Domain Users and HR-Users, the HR-Users members list includes jcooper,
+and her Organization tab shows the updated Title and Department. Screenshots saved.
+
+Date resolved: 12/09/2026
+Resolved by: Kevin M. Cajero
