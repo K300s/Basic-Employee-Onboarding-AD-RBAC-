@@ -1,0 +1,9 @@
+Domain name:
+OUs created: Finance, HR, IT, Operations
+Security groups created: Finance-Users, HR-Users,IT-Users, Operational-Users
+Purpose of each OU:
+Finance:Handle billing, payroll and budgeting they have access to financial systems and data
+HR:Manage hiring,onboarding,offboarding and employee records, containing personal information
+IT:Maintain Northstars systems,network and user accounts and need elevated access to manage environment.
+Operations:Run day to day business, such as scheduling and facilities.
+Date Completed:12/7/26
