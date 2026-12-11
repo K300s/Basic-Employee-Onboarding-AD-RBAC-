@@ -4,7 +4,7 @@ Active Directory infrastructure rebuild for a fictional healthcare company, **No
 
 ## Problem Statement
 
-Northstar Medical Group is a fictional, fast-growing healthcare company that handed its identity lifecycle to a third-party MSP. That worked early on, but as the company grew the cracks showed: users were created manually with no naming convention or department structure, access was assigned case by case with no RBAC, and there was no audit trail. Some accounts were over-privileged, others were missing access, and former employees' accounts sometimes stayed active for months, putting Northstar at serious risk in a HIPAA audit.
+Northstar Medical Group is a fictional, fast-growing healthcare company that handed its identity lifecycle to a third-party MSP. That worked early on, but as the company grew problems started becoming more frequent : users were created manually with no naming convention or department structure, access was assigned case by case with no RBAC, and there was no audit trail. Some accounts were over-privileged, others were missing access, and former employees' accounts sometimes stayed active for months, putting Northstar at serious risk in a HIPAA audit.
 
 ## Solution Overview
 
@@ -34,20 +34,16 @@ I rebuilt Northstar's identity foundation in Active Directory with a standard em
 ## Key Accomplishments
 
 * Built the NMG.com domain from scratch and verified domain controller health with dcdiag, including diagnosing expected post-promotion failures (SystemLog, DFSREvent) and configuring an external NTP time source
-* Designed a department-based OU structure (Finance, HR, IT, Operations)
 * Implemented RBAC with a global security group mapped to each department
 * Provisioned 15 user accounts with consistent SamAccountName, UPN, title and department attributes
 * Automated provisioning of 8 accounts with PowerShell (`New-ADUser`, `Add-ADGroupMember`), tested first with `-WhatIf` dry runs
-* Caught and corrected a job-title typo and missing group memberships through post-change verification reports
-* Diagnosed and resolved a multi-cause access issue (wrong OU placement + wrong security group), removed the user's leftover access to her old department, and corrected her outdated title and department attributes
 * Documented the full incident resolution with root cause analysis
 
 ## Lessons Learned
 
-* **Rename the server before promoting it.** Renaming after the domain exists risks breaking trust relationships.
-* **Verify after every change.** A report takes seconds and catches mistakes before users find them.
+* **Renaming the server before promoting it.** Renaming after the domain exists risks breaking trust relationships.
+* ** Id only written "hello world" before this. Scripting 8 users from a CSV showed me how much time automating saves, and how easier it is to stay consistent.
 * **Investigate before touching anything.** NMG-0047 had more than one cause, and fixing only the obvious symptom would have left the ticket half broken.
-* **Attribute consistency matters.** A stale department or a mismatched UPN can quietly break any system that syncs with AD.
 
 ## Repository Structure
 
