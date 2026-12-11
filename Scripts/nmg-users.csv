@@ -1,0 +1,9 @@
+FirstName,LastName,Username,Title,Department,OU,Group
+Marcus,Johnson,mjohnson,IT Administrator,IT,"OU=IT,DC=NMG,DC=com",IT-Users
+Priya,Patel,ppatel,Security Analyst,IT,"OU=IT,DC=NMG,DC=com",IT-Users
+Tyler,Brooks,tbrooks,Help Desk Technician,IT,"OU=IT,DC=NMG,DC=com",IT-Users
+Aisha,Coleman,acoleman,Systems Engineer,IT,"OU=IT,DC=NMG,DC=com",IT-Users
+Brian,Foster,bfoster,Operations Manager,Operations,"OU=Operations,DC=NMG,DC=com",Operations-Users
+Jane,Cooper,jcooper,Operations Coordinator,Operations,"OU=Operations,DC=NMG,DC=com",Operations-Users
+Carlos,Rivera,crivera,Facilities Supervisor,Operations,"OU=Operations,DC=NMG,DC=com",Operations-Users
+Natalie,Ross,nross,Scheduling Coordinator,Operations,"OU=Operations,DC=NMG,DC=com",Operations-Users
