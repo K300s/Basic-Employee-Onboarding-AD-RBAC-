@@ -8,7 +8,7 @@ Northstar Medical Group is a fictional, fast-growing healthcare company that han
 
 ## Solution Overview
 
-I rebuilt Northstar's identity foundation in Active Directory with a standard employee onboarding process. I set up the NMG.com domain on Windows Server 2022, organized it into department OUs, and set up a security group for each department so access is granted by role, not person by person. I onboarded 15 users with consistent usernames, UPNs, titles and departments, some by hand and some with PowerShell, and checked every change with verification reports. Finally, I worked a mock support ticket (NMG-0047) where a user had been set up with the wrong OU and the wrong access. I investigated it before changing anything, fixed it and documented the resolution.
+I rebuilt Northstar's Active Directory so every new employee gets set up the same way. I set up the NMG.com domain on Windows Server 2022, organized it into department OUs, and set up a security group for each department so access is granted by role, not person by person. I onboarded 15 users with consistent usernames, UPNs, titles and departments, some by hand and some with PowerShell, and checked every change with verification reports. Finally, I worked a mock support ticket (NMG-0047) where a user had been set up with the wrong OU and the wrong access. I investigated it before changing anything, fixed it and documented the resolution.
 
 ## Video Walkthrough
 
