@@ -41,7 +41,7 @@ I rebuilt Northstar's identity foundation in Active Directory with a standard em
 
 ## Lessons Learned
 
-* **Rename the server before promoting it.** Renaming after the domain exists risks breaking trust relationships.
+* **Verify after every change.** A quick report showed a typo and two groups I forgot to fill. I wouldn't have caught either one by just looking.
 * **I'd only written "hello world" before this.** Scripting 8 users from a CSV showed me how much time automation saves and how it keeps everything consistent.
 * **Investigate before touching anything.** NMG-0047 had more than one cause, and fixing only the obvious symptom would have left the ticket half broken.
 
