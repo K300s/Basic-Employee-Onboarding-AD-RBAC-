@@ -4,11 +4,11 @@ Active Directory infrastructure rebuild for a fictional healthcare company, **No
 
 ## Problem Statement
 
-Northstar Medical Group is a fictional, fast-growing healthcare company that handed its identity lifecycle to a third-party MSP. That worked early on, but as the company grew problems started becoming more frequent : users were created manually with no naming convention or department structure, access was assigned case by case with no RBAC, and there was no audit trail. Some accounts were over-privileged, others were missing access, and former employees' accounts sometimes stayed active for months, putting Northstar at serious risk in a HIPAA audit.
+Northstar Medical Group is a fictional, fast-growing healthcare company that handed its identity lifecycle to a third-party MSP. That worked early on, but as the company grew problems started becoming more frequent: users were created manually with no naming convention or department structure, access was assigned case by case with no RBAC, and there was no audit trail. Some accounts were over-privileged, others were missing access, and former employees' accounts sometimes stayed active for months, putting Northstar at serious risk in a HIPAA audit.
 
 ## Solution Overview
 
-I rebuilt Northstar's identity foundation in Active Directory with a standard employee onboarding process. I set up the NMG.com domain on Windows Server 2022, organized it into department OUs (Finance, HR, IT, Operations), and set up a security group for each department so access is granted by role, not person by person. I onboarded 15 users with consistent usernames, UPNs, titles and departments, some by hand and some with PowerShell, and checked every change with verification reports. Finally, I worked a mock support ticket (NMG-0047) where a user had been set up with the wrong OU and the wrong access. I investigated it before changing anything, fixed it and documented the resolution.
+I rebuilt Northstar's identity foundation in Active Directory with a standard employee onboarding process. I set up the NMG.com domain on Windows Server 2022, organized it into department OUs, and set up a security group for each department so access is granted by role, not person by person. I onboarded 15 users with consistent usernames, UPNs, titles and departments, some by hand and some with PowerShell, and checked every change with verification reports. Finally, I worked a mock support ticket (NMG-0047) where a user had been set up with the wrong OU and the wrong access. I investigated it before changing anything, fixed it and documented the resolution.
 
 ## Video Walkthrough
 
@@ -25,24 +25,24 @@ I rebuilt Northstar's identity foundation in Active Directory with a standard em
 
 ## Project Timeline
 
-* **Day 1:** Domain creation and domain controller promotion (NMG.com, static IP, DNS, dcdiag health check, NTP time source)
+* **Day 1:** Domain creation and domain controller promotion
 * **Day 2:** Organizational unit and security group design
-* **Day 3:** User provisioning and RBAC implementation (manual + PowerShell bulk creation, verification reporting)
+* **Day 3:** User provisioning and RBAC implementation
 * **Day 4:** Incident response and resolution (NMG-0047)
 * **Day 5:** Documentation and case study packaging
 
 ## Key Accomplishments
 
 * Built the NMG.com domain from scratch and verified domain controller health with dcdiag, including diagnosing expected post-promotion failures (SystemLog, DFSREvent) and configuring an external NTP time source
-* Implemented RBAC with a global security group mapped to each department
+* Designed department OUs and implemented RBAC with a security group for each
 * Provisioned 15 user accounts with consistent SamAccountName, UPN, title and department attributes
 * Automated provisioning of 8 accounts with PowerShell (`New-ADUser`, `Add-ADGroupMember`), tested first with `-WhatIf` dry runs
-* Documented the full incident resolution with root cause analysis
+* Diagnosed and resolved a multi-cause access issue (wrong OU + wrong security group) and documented the root cause
 
 ## Lessons Learned
 
-* **Renaming the server before promoting it.** Renaming after the domain exists risks breaking trust relationships.
-* ** Id only written "hello world" before this. Scripting 8 users from a CSV showed me how much time automating saves, and how easier it is to stay consistent.
+* **Rename the server before promoting it.** Renaming after the domain exists risks breaking trust relationships.
+* **I'd only written "hello world" before this. Scripting 8 users from a CSV showed me how much time automating saves, and how easier it is to stay consistent.
 * **Investigate before touching anything.** NMG-0047 had more than one cause, and fixing only the obvious symptom would have left the ticket half broken.
 
 ## Repository Structure
