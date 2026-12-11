@@ -52,5 +52,6 @@ I rebuilt Northstar's identity foundation in Active Directory with a standard em
 | `/Documentation` | Domain configuration, OU and security group design, the full user list, and the RBAC structure |
 | `/Screenshots` | Proof of each phase, named by day (D1 = Day 1, etc.) |
 | `/Incident-Reports` | NMG-0047 resolution report with root cause analysis |
+| `/Scripts` | PowerShell scripts for bulk user creation and verification reporting (cleaned-up versions that prompt for the password instead of hardcoding it)
 
 *Day 1–3 screenshots show the environment before incident NMG-0047, so Jane Cooper (jcooper) appears in Operations until her Day 4 move to HR.*
