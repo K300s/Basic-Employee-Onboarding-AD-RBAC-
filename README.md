@@ -4,7 +4,7 @@ Active Directory infrastructure rebuild for a fictional healthcare company, **No
 
 ## Problem Statement
 
-Northstar Medical Group is a fictional, fast-growing healthcare company that handed its identity lifecycle to a third-party MSP. That worked early on, but as the company grew problems started becoming more frequent: users were created manually with no naming convention or department structure, access was handed out one person at a time with no RBAC, and there was no audit trail. Some accounts were over-privileged, others were missing access, and former employees' accounts sometimes stayed active for months, putting Northstar at serious risk in a HIPAA audit.
+Northstar Medical Group is a fictional, fast-growing healthcare company that handed its identity lifecycle to a third-party MSP. That worked early on, but as the company grew problems started becoming more frequent: users were created manually with no consistent naming and no organization by department, access was handed out one person at a time with no RBAC, and there was no audit trail. Some accounts were over-privileged, others were missing access, and former employees' accounts sometimes stayed active for months, putting Northstar at serious risk in a HIPAA audit.
 
 ## Solution Overview
 
