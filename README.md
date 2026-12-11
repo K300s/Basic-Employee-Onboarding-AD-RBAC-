@@ -33,10 +33,10 @@ I rebuilt Northstar's identity foundation in Active Directory with a standard em
 
 ## Key Accomplishments
 
-* Built the NMG.com domain from scratch and verified domain controller health with dcdiag, including diagnosing expected post-promotion failures (SystemLog, DFSREvent) and configuring an external NTP time source
+* Built the NMG.com domain from scratch and checked its health with dcdiag, including figuring out which failures were expected and fixing the time-source warning
 * Designed department OUs and implemented RBAC with a security group for each
 * Provisioned 15 user accounts with consistent SamAccountName, UPN, title and department attributes
-* Automated provisioning of 8 accounts with PowerShell (`New-ADUser`, `Add-ADGroupMember`), tested first with `-WhatIf` dry runs
+* Automated provisioning of 8 accounts with PowerShell, tested first with `-WhatIf` dry runs
 * Diagnosed and resolved a multi-cause access issue (wrong OU + wrong security group) and documented the root cause
 
 ## Lessons Learned
