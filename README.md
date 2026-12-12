@@ -12,7 +12,7 @@ I rebuilt Northstar's Active Directory so every new employee gets set up the sam
 
 ## Video Walkthrough
 
-🎥 *Coming soon: link will be added after recording.*
+🎥 https://www.youtube.com/watch?v=MI82X3wgq7U
 
 ## Tools Used
 
